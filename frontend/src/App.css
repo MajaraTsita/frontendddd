@@ -1,0 +1,327 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #f8fdf8 0%, #e8f5e8 50%, #d4f8e8 100%);
+  color: #2d4a2d;
+  min-height: 100vh;
+}
+
+.App {
+  min-height: 100vh;
+}
+
+.app-header {
+  background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+  color: white;
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.app-header h1 {
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.app-header nav {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.app-header nav button {
+  background: rgba(255,255,255,0.2);
+  border: 2px solid rgba(255,255,255,0.3);
+  color: white;
+  padding: 0.5rem 1.5rem;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.app-header nav button:hover,
+.app-header nav button.active {
+  background: rgba(255,255,255,0.3);
+  border-color: rgba(255,255,255,0.5);
+}
+
+.app-main {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 4rem;
+}
+
+/* Form Styles */
+.attendance-form {
+  background: white;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(39, 174, 96, 0.1);
+  max-width: 500px;
+  margin: 0 auto;
+  border: 1px solid #e8f5e8;
+}
+
+.attendance-form h2 {
+  margin-bottom: 1.5rem;
+  color: #27ae60;
+  text-align: center;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #2d4a2d;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 2px solid #e8f5e8;
+  border-radius: 5px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+  background-color: #f8fdf8;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #27ae60;
+  background-color: white;
+}
+
+.submit-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+  color: white;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 5px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  font-weight: 600;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #219653 0%, #27ae60 100%);
+}
+
+/* Message Styles */
+.message {
+  padding: 1rem;
+  border-radius: 5px;
+  margin-bottom: 1rem;
+  text-align: center;
+  font-weight: 500;
+}
+
+.message.success {
+  background-color: #d4f8e8;
+  color: #155724;
+  border: 1px solid #27ae60;
+}
+
+.message.error {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #e74c3c;
+}
+
+/* Dashboard Styles */
+.attendance-dashboard {
+  background: white;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(39, 174, 96, 0.1);
+  border: 1px solid #e8f5e8;
+}
+
+.attendance-dashboard h2 {
+  margin-bottom: 1.5rem;
+  color: #27ae60;
+  text-align: center;
+}
+
+.controls {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  align-items: end;
+}
+
+.search-control,
+.filter-control {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.controls input {
+  padding: 0.5rem;
+  border: 2px solid #e8f5e8;
+  border-radius: 5px;
+  background-color: #f8fdf8;
+}
+
+.controls input:focus {
+  outline: none;
+  border-color: #27ae60;
+}
+
+.controls button {
+  background: #27ae60;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-weight: 500;
+}
+
+.controls button:hover {
+  background: #219653;
+}
+
+.reset-btn {
+  background: #7f8c8d !important;
+}
+
+.reset-btn:hover {
+  background: #6c757d !important;
+}
+
+/* Table Styles */
+.attendance-table {
+  overflow-x: auto;
+}
+
+.attendance-table table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  border: 1px solid #e8f5e8;
+}
+
+.attendance-table th,
+.attendance-table td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid #e8f5e8;
+}
+
+.attendance-table th {
+  background-color: #f8fdf8;
+  font-weight: 600;
+  color: #2d4a2d;
+}
+
+.attendance-table tr:hover {
+  background-color: #f8fdf8;
+}
+
+/* Status Badges */
+.status-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 15px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.status-badge.present {
+  background-color: #d4f8e8;
+  color: #155724;
+  border: 1px solid #27ae60;
+}
+
+.status-badge.absent {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #e74c3c;
+}
+
+/* Row status colors */
+tr.present {
+  border-left: 4px solid #27ae60;
+}
+
+tr.absent {
+  border-left: 4px solid #e74c3c;
+}
+
+/* Delete Button */
+.delete-btn {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-weight: 500;
+}
+
+.delete-btn:hover {
+  background: #c0392b;
+}
+
+.loading {
+  text-align: center;
+  padding: 2rem;
+  font-size: 1.1rem;
+  color: #27ae60;
+}
+
+.app-footer {
+  background: linear-gradient(135deg, #2d4a2d 0%, #27ae60 100%);
+  color: white;
+  text-align: center;
+  padding: 1rem;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  border-top: 3px solid #27ae60;
+}
+
+.app-footer p {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+/* Additional styles for enhanced dashboard */
+.text-link {
+  background: none;
+  border: none;
+  color: #27ae60;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: inherit;
+}
+
+.text-link:hover {
+  color: #219653;
+}
+
+.no-records {
+  text-align: center;
+  padding: 2rem;
+  color: #666;
+}
+
+.no-records p {
+  margin-bottom: 0.5rem;
+}
